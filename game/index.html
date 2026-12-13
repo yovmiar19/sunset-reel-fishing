@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Reel — Golden Hour Fishing</title>
+<link rel="stylesheet" href="./css/hud.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Sunset Reel fishing game"></canvas>
+
+<header id="topbar">
+  <div class="brand"><span class="brand-fish">◗</span> SUNSET REEL</div>
+  <div class="pill gold" id="hud-coins">● 0 coins</div>
+  <div class="pill" id="hud-fish">Fish 0</div>
+  <div class="pill" id="hud-best">Best —</div>
+  <div class="pill sky" id="hud-clock">☀ 17:40 · Golden hour</div>
+  <div class="pill" id="hud-gear">Bamboo Rod · Worm</div>
+  <nav id="top-buttons">
+    <button id="btn-log" type="button">Catch Log <kbd>L</kbd></button>
+    <button id="btn-shop" type="button">Tackle Shop <kbd>B</kbd></button>
+    <button id="btn-help" type="button">Help <kbd>H</kbd></button>
+    <button id="btn-mute" type="button">Sound <kbd>M</kbd></button>
+  </nav>
+</header>
+
+<aside id="quest-card">
+  <h2>Today at Ember Lake</h2>
+  <div id="quest-goal">Day goal: earn 1,200 coins</div>
+  <div class="quest-bar"><div id="quest-fill"></div></div>
+  <ul id="quest-list"></ul>
+  <div id="streak">Streak ×0</div>
+</aside>
+
+<div id="spot-banner">
+  <div id="spot-name">Deep Channel</div>
+  <div id="spot-note">Big fish cruise the cold seam</div>
+  <div id="spot-keys">◀ A / D ▶ choose spot · 1 2 3</div>
+</div>
+
+<div id="toast" hidden></div>
+<div id="bite-mark" hidden>!</div>
+
+<section id="meter-card" hidden>
+  <div id="meter-label">CAST POWER</div>
+  <div id="meter-track">
+    <div id="meter-zone"></div>
+    <div id="meter-fill"></div>
+    <div id="meter-needle"></div>
+  </div>
+  <div id="meter-hint">Release in the green!</div>
+</section>
+
+<section id="catch-card" hidden>
+  <div id="catch-new">NEW SPECIES!</div>
+  <div id="catch-emoji">🐟</div>
+  <h2 id="catch-name">Sunback Koi</h2>
+  <div id="catch-stars">★★★★★</div>
+  <div id="catch-stats">4.82 kg · 71 cm · 640 coins</div>
+  <p id="catch-flavour"></p>
+  <button id="catch-ok" type="button">Keep fishing ⏎</button>
+</section>
+
+<section id="panel" hidden>
+  <div id="panel-head">
+    <h2 id="panel-title">Catch Log</h2>
+    <div id="panel-sub"></div>
+    <button id="panel-close" type="button">✕ Close</button>
+  </div>
+  <div id="panel-body"></div>
+</section>
+
+<section id="title-screen">
+  <div class="title-inner">
+    <div class="title-kicker">EMBER LAKE · ONE GOLDEN DAY</div>
+    <h1>Sunset<br>Reel</h1>
+    <p>Read the water. Pick your spot, watch the bobber,<br>
+       and land the fish that makes the whole dock gasp.</p>
+    <button id="btn-start" type="button">🎣 Start fishing</button>
+    <div class="title-controls">
+      <span><kbd>Hold Space</kbd> charge cast</span>
+      <span><kbd>Release</kbd> cast</span>
+      <span><kbd>Space</kbd> hook on <b>!</b></span>
+      <span><kbd>Hold</kbd> reel · ease off on runs</span>
+    </div>
+  </div>
+</section>
+
+<section id="help-card" hidden>
+  <h2>How to fish Ember Lake</h2>
+  <ol>
+    <li><b>Choose a spot</b> with A/D or 1–3. Shallows are safe, reeds hide ambush fish, the deep channel holds giants.</li>
+    <li><b>Hold Space / mouse</b> to charge, release in the green zone for a perfect landing in the spot.</li>
+    <li><b>Watch the bobber.</b> Little dips are nibbles — striking early scares the fish. Strike only on the big dip and <b>!</b></li>
+    <li><b>Fight:</b> hold to reel, let go when the fish runs and tension spikes. Keep the needle out of the red or the line snaps.</li>
+    <li><b>Time matters:</b> dawn and dusk feed best; night brings glow-fish. Spend coins in the shop (B), admire the log (L).</li>
+  </ol>
+  <button id="help-close" type="button">Back to the water</button>
+</section>
+
+<footer id="controls-bar">
+  <span id="action-hint">Hold <kbd>Space</kbd> to charge your cast</span>
+  <span class="sep">·</span><span><kbd>A</kbd><kbd>D</kbd> spot</span>
+  <span class="sep">·</span><span><kbd>L</kbd> log</span>
+  <span class="sep">·</span><span><kbd>B</kbd> shop</span>
+  <span class="sep">·</span><span><kbd>P</kbd> pause</span>
+</footer>
+<div id="paused" hidden>PAUSED — press P to resume</div>
+<p id="status" role="status" aria-live="polite"></p>
+
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
