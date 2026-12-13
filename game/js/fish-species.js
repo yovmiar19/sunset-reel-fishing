@@ -221,6 +221,9 @@ export function buildFishMesh(species, length = 1.6) {
     g.add(crown);
   }
   g.scale.setScalar(length);
-  g.userData.mouthLocal = new THREE.Vector3(0.55 * length, -deep * 0.18 * length, 0);
+  // Unscaled local point at the mouth torus (x=0.5): localToWorld applies
+  // the group scale itself, so pre-multiplying by length overshot the fish
+  // and left the line ending in empty water beside it.
+  g.userData.mouthLocal = new THREE.Vector3(0.52, -deep * 0.18, 0);
   return g;
 }

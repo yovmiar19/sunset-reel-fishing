@@ -91,12 +91,14 @@ function buildFisherman() {
     std(0xc0c8d4, { metalness: 0.7, roughness: 0.3 }));
   reel.position.set(0.16, 0.55, 0);
   rodPivot.add(reel);
-  const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.055, 3.4, 6), std(0x8a5a2a));
+  const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.075, 3.4, 6), std(0x6a3d16));
   lower.position.y = 2.5;
   rodPivot.add(lower);
   const tipPivot = new THREE.Group();
   tipPivot.position.y = 4.15;
-  const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.034, 3.2, 6), std(0xa8743a));
+  // Bold enough to read against sky and water, so the line visibly starts
+  // at the rod tip instead of floating in mid-air.
+  const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.05, 3.2, 6), std(0x7a4a1e));
   upper.position.y = 1.6;
   tipPivot.add(upper);
   for (let i = 0; i < 4; i++) {
