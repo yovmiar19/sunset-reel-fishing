@@ -75,5 +75,8 @@ export class ReelFight {
 }
 
 export function fightMeterLabel(fight) {
-  return fight.running > 0 ? 'LINE TENSION — FISH RUNNING!' : 'LINE TENSION';
+  const pct = Math.round(fight.progress);
+  return fight.running > 0
+    ? `LINE TENSION — FISH RUNNING! · ${pct}% landed`
+    : `LINE TENSION · ${pct}% landed`;
 }

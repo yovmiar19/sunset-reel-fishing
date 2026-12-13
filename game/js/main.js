@@ -123,7 +123,8 @@ function landBobber() {
   setMode('waiting', 'Watch the bobber… strike only on the <b>!</b>');
 }
 function startBite() {
-  state.biteTimer = 1.05;
+  state.biteTimer = (state.quality === 'perfect' ? 1.35 : 1.05)
+    - (state.pendingSpecies ? state.pendingSpecies.rarity * 0.05 : 0);
   hud.showBite(true);
   audio.bitePlip();
   spawnSplash(world, tackle.bobber.position.x, tackle.bobber.position.z, 1.1, 0xffe14d);
@@ -192,6 +193,7 @@ function landFish() {
   tackle.bobber.visible = false;
   tackle.hideLine();
   hud.hideMeter();
+  spawnSplash(world, -1.6, 5.2, 1.8);
   audio.catchJingle(roll.species.rarity);
   setTimeout(() => audio.coin(), 420);
   state.shake = 0.35;
@@ -290,6 +292,11 @@ window.addEventListener('keyup', (e) => {
   if (e.code === 'Space') { state.holding = false; releaseAction(); }
 });
 canvas.addEventListener('pointerdown', () => { state.holding = true; pressAction(); });
+canvas.addEventListener('pointermove', (e) => {
+  if (state.mode !== 'idle') return;
+  const third = Math.floor((e.clientX / window.innerWidth) * 3);
+  if (third !== state.spotIndex) { state.spotIndex = third; refreshHud(); }
+});
 window.addEventListener('pointerup', () => {
   if (state.holding) { state.holding = false; releaseAction(); }
 });
@@ -408,7 +415,13 @@ function animate() {
   if (!state.paused) {
     elapsed += dt;
     if (!shot) {
+      const before = state.hours;
       state.hours = (state.hours + dt * 0.055) % 24;
+      if (state.hours < before) {
+        hud.showToast(`New day at Ember Lake! Yesterday: ${state.fish} fish, ${state.coinsEarned} coins earned`, 4200);
+        state.coinsEarned = 0; state.questProgress = {}; state.questDone = {};
+        refreshHud();
+      }
       applyDayCycle();
     }
     updateWorld(world, elapsed, dt, state.spotIndex);

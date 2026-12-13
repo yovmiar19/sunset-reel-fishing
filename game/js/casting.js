@@ -70,7 +70,8 @@ export class Tackle {
         seg.position.copy(prev);
         this._dir.copy(p).sub(prev);
         const len = this._dir.length();
-        seg.scale.set(1, len, 1);
+        const thick = 1 + Math.max(0, tension - 40) / 28;
+        seg.scale.set(thick, len, thick);
         seg.quaternion.setFromUnitVectors(this._up, this._dir.normalize());
       }
       prev = (prev || new THREE.Vector3()).copy(p);
