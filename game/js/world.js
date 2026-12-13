@@ -3,11 +3,11 @@
 import { SPECIES, SPOTS, buildFishMesh } from './fish-species.js';
 
 export const PHASES = {
-  dawn:  { label: 'Dawn bite',    icon: '🌅', skyTop: 0x5a7fc9, skyBot: 0xffc98a, water: 0x2e7fa8,
+  dawn:  { label: 'Dawn bite',    icon: '🌅', skyTop: 0x6a8fd9, skyBot: 0xffd9a0, water: 0x3595c4,
            fog: 0xf2c99a, sun: 0xffb36b, sunI: 1.5, hemiI: 0.75, sunPos: [-38, 9, -70], stars: 0 },
   day:   { label: 'Bright day',   icon: '☀',  skyTop: 0x3d9be9, skyBot: 0xcfeeff, water: 0x1e9ec4,
            fog: 0xbfe6f5, sun: 0xfff3d6, sunI: 2.1, hemiI: 1.05, sunPos: [18, 42, -60], stars: 0 },
-  dusk:  { label: 'Golden hour',  icon: '🌇', skyTop: 0x4a4a9e, skyBot: 0xff9a4d, water: 0x2a6ea8,
+  dusk:  { label: 'Golden hour',  icon: '🌇', skyTop: 0x6a5aae, skyBot: 0xffab5e, water: 0x2f7fb8,
            fog: 0xf0a56e, sun: 0xff8c42, sunI: 1.7, hemiI: 0.7, sunPos: [30, 7, -72], stars: 0.15 },
   night: { label: 'Moonlit night', icon: '🌙', skyTop: 0x0d1638, skyBot: 0x2c3d6e, water: 0x14406e,
            fog: 0x22345e, sun: 0xb8ccff, sunI: 0.55, hemiI: 0.38, sunPos: [-26, 30, -70], stars: 1 },
@@ -47,7 +47,7 @@ function textSprite(text, sub, accent = '#ffd76a') {
   ctx.fillText(sub, 256, 124);
   const tex = new THREE.CanvasTexture(c);
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
-  sprite.scale.set(6.4, 2, 1);
+  sprite.scale.set(5.4, 1.68, 1);
   return sprite;
 }
 
@@ -377,7 +377,7 @@ export function createWorld(scene, rand) {
     g.add(ring);
     const label = textSprite(spot.name, spot.id === 'deep' ? 'big fish here' :
       spot.id === 'reeds' ? 'ambush fish' : 'easy bites', '#aee6ff');
-    label.position.y = 3.4;
+    label.position.y = 3.05;
     g.add(label);
     const arrow = cone(0.55, 1.2, 0xffd76a, 0, 1.9, 0, 8);
     arrow.rotation.x = Math.PI;

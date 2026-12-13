@@ -4,10 +4,10 @@ import { starsFor } from './fish-species.js';
 const $ = (id) => document.getElementById(id);
 
 export const QUESTS = [
-  { id: 'species3', text: 'Catch 3 different species', target: 3, reward: 120 },
-  { id: 'rare', text: 'Land a ★★★+ rare fish', target: 1, reward: 200 },
-  { id: 'heavy', text: 'Land a fish over 3 kg', target: 1, reward: 180 },
-  { id: 'streak4', text: 'Build a streak of 4', target: 4, reward: 150 },
+  { id: 'species3', text: '3 different species', target: 3, reward: 120 },
+  { id: 'rare', text: 'Land a ★★★+ fish', target: 1, reward: 200 },
+  { id: 'heavy', text: 'Fish over 3 kg', target: 1, reward: 180 },
+  { id: 'streak4', text: 'Streak of 4', target: 4, reward: 150 },
 ];
 
 export function updateCounters(state) {

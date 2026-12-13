@@ -346,8 +346,8 @@ function stageShot() {
     state.fight = new ReelFight(state.lastRoll, gearStats(state.owned), rand);
     state.fight.progress = 58; state.fight.tension = 74; state.fight.running = 0.8;
     state.fightFish = buildFishMesh(king, 2.9);
-    state.fightFish.position.set(3.4, 2.7, -3.4);
-    state.fightFish.rotation.set(0, -0.35, 0.55);
+    state.fightFish.position.set(3.2, 2.45, -3.2);
+    state.fightFish.rotation.set(0, -0.22, 0.38);
     scene.add(state.fightFish);
     tackle.bobber.visible = true;
     tackle.bobber.position.set(4.6, 0.15, -2.2);
@@ -360,7 +360,8 @@ function stageShot() {
     state.hours = 7.2; state.coins = 640; state.coinsEarned = 890; state.fish = 9;
     state.spotIndex = 1; state.power = 74;
     tackle.bobber.visible = true;
-    tackle.bobber.position.set(-0.6, 5.4, -4.5);
+    tackle.bobber.position.set(-0.6, 4.6, -4.5);
+    tackle.bobber.scale.setScalar(1.7);
     hud.showMeter('CAST POWER', 74, 'Release in the green — perfect cast!', true);
     setMode('charging', 'Release <kbd>Space</kbd> in the green zone!');
   } else if (shot === 'catch') {
@@ -369,12 +370,12 @@ function stageShot() {
     const koi = SPECIES.find((s) => s.id === 'koi');
     state.lastRoll = { species: koi, kg: 4.82, cm: 71, coins: 640, trophy: true };
     state.caughtFish = buildFishMesh(koi, 2.5);
-    state.caughtFish.position.set(-2.2, 2.7, 5.6);
+    state.caughtFish.position.set(-0.4, 3.1, 4.8);
     state.caughtFish.rotation.set(0, 0.55, -1.2);
     scene.add(state.caughtFish);
     spawnSplash(world, -2.2, 4.6, 1.5);
     const card = document.getElementById('catch-card');
-    card.style.left = '30%';
+    card.style.left = '27%';
     hud.showCatchCard(state.lastRoll, true, 128);
     openPanel('log');
     setMode('caught', 'Press <kbd>Enter</kbd> to keep fishing');
@@ -384,8 +385,8 @@ function stageShot() {
     state.spotIndex = 0;
     tackle.bobber.visible = true;
     tackle.bobber.position.set(-9.5, 0.12, -3.5);
-    const moon = buildFishMesh(SPECIES.find((s) => s.id === 'moonfish'), 1.7);
-    moon.position.set(-6.8, 1.7, -5.2);
+    const moon = buildFishMesh(SPECIES.find((s) => s.id === 'moonfish'), 2.3);
+    moon.position.set(-8.6, 2.1, -6.4);
     moon.rotation.set(0, 0.3, 0.7);
     scene.add(moon);
     spawnSplash(world, -7.6, -5.2, 1.2, 0xb8d8ff);
@@ -440,8 +441,8 @@ function animate() {
     }
     if (shot === 'cast') {
       const spot = SPOTS[state.spotIndex];
-      tackle.showArc(rodTipWorld, new THREE.Vector3(spot.x, 0.15, spot.z), 5.2);
-      tackle.bobber.position.y = 5.4 + Math.sin(elapsed * 2) * 0.12;
+      tackle.showArc(rodTipWorld, new THREE.Vector3(spot.x, 0.15, spot.z), 2.6);
+      tackle.bobber.position.y = 4.6 + Math.sin(elapsed * 2) * 0.12;
     }
 
     if (state.mode === 'flying') {
@@ -497,8 +498,8 @@ function animate() {
         else if (result) loseFight(result);
       } else {
         // Cover staging: keep the king leaping on a taut line.
-        state.fightFish.position.y = 2.7 + Math.sin(elapsed * 3.2) * 0.22;
-        state.fightFish.rotation.z = 0.55 + Math.sin(elapsed * 5.5) * 0.14;
+        state.fightFish.position.y = 2.45 + Math.sin(elapsed * 3.2) * 0.22;
+        state.fightFish.rotation.z = 0.38 + Math.sin(elapsed * 5.5) * 0.14;
         if (Math.random() < dt * 5) spawnSplash(world, 3.4, -3.4, 1.6);
       }
     }
@@ -511,7 +512,7 @@ function animate() {
       tackle.setLine(rodTipWorld, tackle.bobber.position.clone().add(new THREE.Vector3(0, 0.3, 0)),
         state.mode === 'bite' ? 70 : 12);
     } else if (state.mode === 'fighting' && state.fightFish) {
-      const mouth = state.fightFish.position.clone().add(new THREE.Vector3(0.9, 0.25, 0));
+      const mouth = state.fightFish.localToWorld(state.fightFish.userData.mouthLocal.clone());
       tackle.setLine(rodTipWorld, mouth, state.fight ? state.fight.tension : 60);
     } else if (state.caughtFish) {
       tackle.setLine(rodTipWorld,

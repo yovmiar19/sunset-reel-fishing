@@ -110,11 +110,11 @@ export function buildFishMesh(species, length = 1.6) {
   if (species.ghost) { bodyMat.transparent = true; bodyMat.opacity = 0.72; }
   const finMat = mat(species.fin, species.glow
     ? { emissive: species.fin, emissiveIntensity: 0.5 } : {});
-  const deep = species.shape === 'deep' ? 0.42 : species.shape === 'round' ? 0.4 : 0.3;
+  const deep = species.shape === 'deep' ? 0.36 : species.shape === 'round' ? 0.4 : 0.3;
   const wide = species.shape === 'round' ? 0.3 : 0.17;
 
   const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), bodyMat);
-  body.scale.set(1, deep * 2, wide * 2);
+  body.scale.set(1.18, deep * 2, wide * 2);
   g.add(body);
   const belly = new THREE.Mesh(new THREE.SphereGeometry(0.46, 10, 8), mat(species.belly));
   belly.scale.set(0.92, deep * 1.7, wide * 1.8);
@@ -215,7 +215,8 @@ export function buildFishMesh(species, length = 1.6) {
       spike.position.set(Math.cos(a) * 0.14, 0.13, Math.sin(a) * 0.14);
       crown.add(spike);
     }
-    crown.position.set(0.3, deep + 0.12, 0);
+    crown.position.set(0.34, deep + 0.16, 0);
+    crown.scale.setScalar(1.45);
     crown.rotation.z = -0.18;
     g.add(crown);
   }
